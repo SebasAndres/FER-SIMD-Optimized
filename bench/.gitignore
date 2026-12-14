@@ -1,0 +1,4 @@
+build/
+# el .gitignore de la raíz ignora *.csv; los resultados del benchmark sí se versionan
+!results/*.csv
+!results/repeat/*.csv
