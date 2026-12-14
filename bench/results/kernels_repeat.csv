@@ -1,0 +1,62 @@
+kernel,impl,label,n_runs,mean_ns,std_ns,cv_pct,min_ns,max_ns
+ivf_search,c_O0,C -O0,5,2665518.6,120855.6,4.53,2576001.0,2869127.0
+ivf_search,c_Og,C -Og (app),5,940613.9,29471.9,3.13,910621.0,982148.5
+ivf_search,c_O1,C -O1,5,919164.9,30857.2,3.36,891044.7,965426.0
+ivf_search,c_O2,C -O2,5,955261.2,62243.2,6.52,910458.0,1059380.5
+ivf_search,c_O3,C -O3,5,758092.2,42241.8,5.57,723633.7,829052.3
+ivf_search,c_O3_native,C -O3 -march=native,5,775979.4,31253.2,4.03,734527.3,817444.3
+ivf_search,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,165882.5,15360.2,9.26,154690.1,192268.0
+ivf_search,asm_orig,asm original (SSE),5,376714.9,19677.0,5.22,357730.7,401645.0
+ivf_search,sse_v2,SSE v2 (ref),5,204079.6,16067.4,7.87,191663.5,230210.6
+ivf_search,avx2_fma,AVX2+FMA (ref),5,159464.3,8017.1,5.03,151071.2,171746.6
+ivf_search,avx2_fma_nosqrt,AVX2+FMA sin sqrt (ref),5,151348.3,6818.2,4.50,144395.1,161487.7
+pca_project,c_O0,C -O0,5,269633.0,8296.0,3.08,263848.1,282915.4
+pca_project,c_Og,C -Og (app),5,116209.1,3110.2,2.68,113902.4,120538.5
+pca_project,c_O1,C -O1,5,116167.1,2949.0,2.54,113954.8,120676.2
+pca_project,c_O2,C -O2,5,116003.9,2468.4,2.13,113681.8,118770.4
+pca_project,c_O3,C -O3,5,113592.7,2444.6,2.15,111654.3,116528.4
+pca_project,c_O3_native,C -O3 -march=native,5,113256.9,2188.2,1.93,111137.1,116236.6
+pca_project,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,12978.5,627.9,4.84,12624.5,14086.1
+pca_project,asm_orig,asm original (SSE),5,28878.6,1831.8,6.34,27558.2,32056.8
+pca_project,sse_v2,SSE v2 (ref),5,12573.7,315.2,2.51,12380.7,13129.3
+pca_project,avx2_fma,AVX2+FMA (ref),5,8490.4,219.0,2.58,8273.3,8771.1
+dist_900,c_O0,C -O0,5,2696.1,68.2,2.53,2651.5,2809.7
+dist_900,c_Og,C -Og (app),5,1171.9,24.6,2.10,1148.0,1200.0
+dist_900,c_O1,C -O1,5,1161.7,17.9,1.55,1141.8,1184.6
+dist_900,c_O2,C -O2,5,1153.7,12.9,1.11,1144.9,1176.0
+dist_900,c_O3,C -O3,5,1153.9,43.6,3.78,1121.9,1204.8
+dist_900,c_O3_native,C -O3 -march=native,5,1129.7,9.8,0.86,1122.0,1146.6
+dist_900,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,131.3,2.3,1.79,130.2,135.5
+dist_900,asm_orig,asm original (SSE),5,330.6,8.4,2.53,324.6,342.9
+dist_900,sse_v2,SSE v2 (ref),5,124.6,4.2,3.35,121.2,131.2
+dist_900,avx2_fma,AVX2+FMA (ref),5,70.0,0.3,0.46,69.6,70.4
+dist_900,avx2_fma_nosqrt,AVX2+FMA sin sqrt (ref),5,68.2,1.8,2.57,66.3,70.0
+center_900,c_O0,C -O0,5,2700.7,20.2,0.75,2671.4,2719.6
+center_900,c_Og,C -Og (app),5,654.6,14.5,2.22,644.3,675.6
+center_900,c_O1,C -O1,5,658.3,15.5,2.36,644.6,684.3
+center_900,c_O2,C -O2,5,950.8,17.9,1.88,937.9,976.5
+center_900,c_O3,C -O3,5,177.5,4.3,2.42,174.1,183.0
+center_900,c_O3_native,C -O3 -march=native,5,137.4,3.5,2.53,133.7,143.1
+center_900,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,139.3,7.6,5.42,133.2,151.8
+center_900,asm_orig,asm original (SSE),5,210.9,31.0,14.71,192.1,265.6
+center_900,sse_v2,SSE v2 (ref),5,199.2,11.8,5.90,183.6,208.3
+center_900,avx2_fma,AVX2+FMA (ref),5,123.6,5.9,4.76,120.5,134.1
+mean_vector,c_O0,C -O0,5,24023128.2,619912.5,2.58,23488427.0,24956703.0
+mean_vector,c_Og,C -Og (app),5,5166153.8,229189.7,4.44,5006240.0,5571083.0
+mean_vector,c_O1,C -O1,5,5644495.8,246511.2,4.37,5437793.0,6071644.0
+mean_vector,c_O2,C -O2,5,4697849.8,92911.4,1.98,4580353.0,4819248.0
+mean_vector,c_O3,C -O3,5,2473413.6,25528.0,1.03,2437168.0,2501461.0
+mean_vector,c_O3_native,C -O3 -march=native,5,2285921.2,69193.7,3.03,2229472.0,2404703.0
+mean_vector,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,2343912.6,82043.7,3.50,2277067.0,2484074.0
+mean_vector,asm_orig,asm original (SSE),5,2558550.4,84701.9,3.31,2480262.0,2700577.0
+mean_vector,sse_v2,SSE v2 (ref),5,2505085.2,24533.4,0.98,2463108.0,2525060.0
+mean_vector,avx2_fma,AVX2+FMA (ref),5,2287852.6,35485.2,1.55,2242631.0,2336545.0
+covariance,c_O0,C -O0,5,477860155.4,19778711.3,4.14,457528271.0,498233943.0
+covariance,c_Og,C -Og (app),5,103980667.0,4360725.7,4.19,100275525.0,109535352.0
+covariance,c_O1,C -O1,5,75985735.2,4252689.1,5.60,72676662.0,83310239.0
+covariance,c_O2,C -O2,5,75583782.0,3374235.4,4.46,73208137.0,81538355.0
+covariance,c_O3,C -O3,5,22862523.0,1619869.1,7.09,21908259.0,25730450.0
+covariance,c_O3_native,C -O3 -march=native,5,17453635.6,996285.7,5.71,16527089.0,19045102.0
+covariance,c_O3_native_fastmath,C -O3 -march=native -ffast-math,5,17705807.8,1311533.8,7.41,16564877.0,19907793.0
+covariance,sse_v2,SSE v2 (ref),5,23044138.2,1564924.7,6.79,22190627.0,25832709.0
+covariance,avx2_fma,AVX2+FMA (ref),5,19713757.8,5965675.5,30.26,16161770.0,30230835.0
