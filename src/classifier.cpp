@@ -115,31 +115,15 @@ void CentroidClassifier::loadCategoryCentroids() {
 std::string CentroidClassifier::classifyFace(const cv::Mat& face_img) {
     float* face_vector = vectorizeFace(face_img);
 
-    constexpr int k = 3;
-    std::priority_queue<std::pair<float, std::string>> knn_queue;
-
+    // Con un solo centroide por clase, kNN con k=3 le daba un voto a cada
+    // clase y el empate lo ganaba siempre la primera en orden alfabético
+    // ("happy"). Se predice la clase del centroide más cercano.
+    std::string predicted = "";
+    float best_dist = 0.0f;
     for (const auto& [label, centroid] : category_centroids) {
         float dist = euclideanDistance(face_vector, centroid, centroid_dim);
-        knn_queue.push({-dist, label});
-    }
-
-    std::vector<std::string> neighbors;
-    int n = std::min(k, (int)category_centroids.size());
-    for (int i = 0; i < n && !knn_queue.empty(); ++i) {
-        neighbors.push_back(knn_queue.top().second);
-        knn_queue.pop();
-    }
-
-    std::map<std::string, int> label_count;
-    for (const std::string& label : neighbors) {
-        label_count[label]++;
-    }
-
-    std::string predicted = "";
-    int max_count = 0;
-    for (const auto& [label, count] : label_count) {
-        if (count > max_count) {
-            max_count = count;
+        if (predicted.empty() || dist < best_dist) {
+            best_dist = dist;
             predicted = label;
         }
     }
