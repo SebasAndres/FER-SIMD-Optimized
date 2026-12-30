@@ -101,182 +101,76 @@ Realicé unos experimentos para la selección de hiperparámetros en base al (es
 ![alt text](experiments/distancias.png)
 
 
-## Ejecucion
+## Setup y ejecución
 
-#### Opcion Docker: 
+### Requisitos
+- Linux con procesador **x86-64** (Intel o AMD). El código Assembly no corre en ARM (por ejemplo, Apple Silicon).
+- Una **cámara** y una sesión gráfica: la app clasifica en vivo y muestra el resultado en una ventana.
+- Conexión a internet la primera vez, para descargar el dataset (~60 MB).
+
+No hacen falta Python ni una cuenta de Kaggle.
+
+### 1. Clonar el repositorio
 ```bash
-# Build
-docker compose build
-
-# Run
-xhost +local:docker
-docker compose run fer bash
-cd src && make pipeline
+git clone https://github.com/SebasAndres/FER-SIMD-Optimized.git
+cd FER-SIMD-Optimized
 ```
 
-#### Opcion local:
+### 2. Compilar y ejecutar
+
+En Ubuntu/Debian, desde la raíz del repositorio:
 ```bash
-sudo apt update && sudo apt install pkg-config libopencv-dev
-cd src && make pipeline
-```
-El debugging con `gdb` está habilitado en el `Makefile` para realizar tests/experimentos.
-
----
-
-## Instrucciones de Instalación por Sistema Operativo
-
-### Requisitos de Hardware
-Este proyecto utiliza código Assembly x86-64 con instrucciones SIMD (SSE/SSE3), por lo que **requiere un procesador x86-64** (Intel o AMD). No es compatible con procesadores ARM (como Apple Silicon M1/M2/M3).
-
-### Linux (Ubuntu/Debian) - Recomendado
-
-```bash
-# 1. Instalar dependencias del sistema
 sudo apt update
-sudo apt install -y build-essential g++ pkg-config libopencv-dev nasm python3 python3-pip
-
-# 2. (Opcional) Instalar uv para gestión de Python
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 3. Clonar el repositorio
-git clone https://github.com/tu-usuario/FER-SIMD-Optimized.git
-cd FER-SIMD-Optimized
-
-# 4. Ejecutar el pipeline
-cd src && make pipeline
-```
-
-### Linux (Fedora/RHEL/CentOS)
-
-```bash
-# 1. Instalar dependencias del sistema
-sudo dnf install -y gcc-c++ make pkgconfig opencv-devel nasm python3 python3-pip
-
-# 2. (Opcional) Instalar uv para gestión de Python
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 3. Clonar y ejecutar
-git clone https://github.com/tu-usuario/FER-SIMD-Optimized.git
-cd FER-SIMD-Optimized/src && make pipeline
-```
-
-### Linux (Arch Linux)
-
-```bash
-# 1. Instalar dependencias del sistema
-sudo pacman -S base-devel opencv nasm python python-pip
-
-# 2. (Opcional) Instalar uv para gestión de Python
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 3. Clonar y ejecutar
-git clone https://github.com/tu-usuario/FER-SIMD-Optimized.git
-cd FER-SIMD-Optimized/src && make pipeline
-```
-
-### macOS (Intel x86-64 solamente)
-
-> **Nota:** Este proyecto NO es compatible con Mac con Apple Silicon (M1/M2/M3) debido al código Assembly x86-64.
-
-```bash
-# 1. Instalar Homebrew si no lo tienes
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-# 2. Instalar dependencias
-brew install opencv nasm pkg-config
-
-# 3. Clonar el repositorio
-git clone https://github.com/tu-usuario/FER-SIMD-Optimized.git
-cd FER-SIMD-Optimized
-
-# 4. Modificar el Makefile para macOS (cambiar formato de objeto)
+sudo apt install -y build-essential pkg-config libopencv-dev nasm curl unzip
 cd src
-sed -i '' 's/-felf64/-fmacho64/g' Makefile
-
-# 5. Ejecutar el pipeline
 make pipeline
 ```
 
-### Windows (WSL2 - Recomendado)
+En otras distribuciones hay que instalar los paquetes equivalentes: `g++`, `make`, `pkg-config`, OpenCV 4 (con headers), `nasm`, `curl` y `unzip`.
 
-La forma más sencilla de ejecutar este proyecto en Windows es usando WSL2 (Windows Subsystem for Linux).
+### 3. Qué debería pasar
 
-```powershell
-# 1. Abrir PowerShell como Administrador e instalar WSL2
-wsl --install -d Ubuntu
+`make pipeline` ejecuta estos pasos (unos 3 minutos la primera vez, más la descarga):
 
-# 2. Reiniciar la computadora si es necesario
+1. Descarga FER-2013 en `data/dataset/fer2013`, solo si no está.
+2. Compila `initialize_vectorizer` y genera en `data/processed` el vector medio, la base PCA y el índice IVF. Al terminar imprime `Archivos generados`.
+3. Compila y abre la app.
 
-# 3. Abrir Ubuntu desde el menú de inicio y seguir las instrucciones de Linux (Ubuntu/Debian)
-```
+### 4. Probar la app
 
-### Docker (Multiplataforma - x86-64)
+1. Se abre la ventana `Camara RT` con la imagen de la cámara.
+2. Ubicarse de frente a la cámara y con buena luz. Cada cara detectada aparece recuadrada, con la emoción estimada arriba: `happy`, `neutral` o `sad`.
+3. Probar distintas expresiones y ver cómo cambia la etiqueta.
+4. Para salir, presionar `Ctrl+C` en la terminal. Cerrar la ventana no termina el programa. Es normal que `make` muestre un error al interrumpirlo.
 
-Docker es la opción más portable para sistemas x86-64. Funciona en Linux, macOS Intel y Windows.
+Para volver a abrir la app no hace falta repetir todo el pipeline: alcanza con `make run` desde `src/`.
 
+### Comandos disponibles (desde `src/`)
+
+| Comando | Qué hace |
+|---|---|
+| `make pipeline` | Todo: dataset, datos precomputados y app |
+| `make dataset` | Descarga el dataset si no está |
+| `make init_vectorizer` | Regenera PCA e índice IVF (necesario si se cambian `PCA_DIM` o `NUM_IVF_CLUSTERS` en `constants.h`) |
+| `make run` | Compila y abre la app |
+| `make clean` | Borra los binarios |
+
+Los binarios se compilan con símbolos de debug, así que se pueden inspeccionar con `gdb ./app`.
+
+### Problemas comunes
+
+| Error | Solución |
+|---|---|
+| `nasm: No such file or directory` | `sudo apt install nasm` |
+| `Package opencv4 was not found` | `sudo apt install libopencv-dev` |
+| `cannot open directory: ../data/dataset/fer2013/happy` | Falta el dataset: `make dataset` |
+| `No se pudo cargar centroids.csv` | Faltan los datos precomputados: `make init_vectorizer` |
+| `Error al abrir la cámara` | Verificar que exista `/dev/video0` y que ningún otro programa la esté usando. Si es un problema de permisos: `sudo usermod -aG video $USER` y volver a iniciar sesión |
+
+### Experimentos en Python (opcional)
+
+El notebook de hiperparámetros (`experiments/`) y la CNN de comparación (`src/dl`) no son necesarios para la app. Requieren [uv](https://docs.astral.sh/uv/) y el dataset ya descargado. Desde la raíz del repositorio:
 ```bash
-# 1. Instalar Docker Desktop (Windows/macOS) o Docker Engine (Linux)
-# https://docs.docker.com/get-docker/
-
-# 2. Clonar el repositorio
-git clone https://github.com/tu-usuario/FER-SIMD-Optimized.git
-cd FER-SIMD-Optimized
-
-# 3. Construir la imagen
-docker compose build
-
-# 4. Ejecutar (con soporte de interfaz gráfica para Linux)
-# Linux:
-xhost +local:docker
-docker compose run fer bash
-cd src && make pipeline
-
-# Windows/macOS (sin interfaz gráfica, solo procesamiento):
-docker compose run fer bash
-cd src && make pipeline
-```
-
-### Tabla de Compatibilidad
-
-| Sistema Operativo | Arquitectura | Soporte | Método Recomendado |
-|-------------------|--------------|---------|-------------------|
-| Linux (Ubuntu/Debian/Fedora/Arch) | x86-64 | Nativo | Instalación local |
-| macOS | Intel x86-64 | Con modificaciones | Docker o local (modificado) |
-| macOS | Apple Silicon (M1/M2/M3) | No soportado | - |
-| Windows 10/11 | x86-64 | Via WSL2 | WSL2 + Ubuntu |
-| Windows 10/11 | x86-64 | Via Docker | Docker Desktop |
-
-### Troubleshooting
-
-**Error: `pkg-config: opencv4 not found`**
-```bash
-# Verificar que OpenCV está instalado correctamente
-pkg-config --modversion opencv4
-# Si no funciona, probar con opencv (sin el 4)
-pkg-config --modversion opencv
-```
-
-**Error: `nasm: command not found`**
-```bash
-# Ubuntu/Debian
-sudo apt install nasm
-# Fedora
-sudo dnf install nasm
-# macOS
-brew install nasm
-```
-
-**Error de permisos al ejecutar la cámara en Linux**
-```bash
-# Agregar tu usuario al grupo video
-sudo usermod -aG video $USER
-# Cerrar sesión y volver a iniciar
-```
-
-**Problemas con la ventana gráfica en Docker**
-```bash
-# Asegurarse de ejecutar antes de docker compose run:
-xhost +local:docker
-# Verificar que DISPLAY está configurado
-echo $DISPLAY
+uv sync                          # Instala PyTorch y TensorFlow: varios GB
+uv run python -m src.dl.main     # Entrena y evalúa la CNN
 ```

@@ -31,19 +31,18 @@ app: app.cpp $(COMMON_SRCS) $(COMMON_OBJS)
 run: app
 	LD_LIBRARY_PATH=/lib/x86_64-linux-gnu:$(LD_LIBRARY_PATH) ./app
 
-full_pipeline:
-	@echo "Iniciando pipeline completo..."
-	make clean
-	uv run python download_dataset.py
-	make init_vectorizer
-	make run
-	@echo "Pipeline completado."
+# Descarga el dataset solo si no está
+dataset:
+	bash ../scripts/download_dataset.sh
 
 pipeline:
 	@echo "Iniciando pipeline completo..."
-	make clean
-	make init_vectorizer
-	make run
+	$(MAKE) clean
+	$(MAKE) dataset
+	$(MAKE) init_vectorizer
+	$(MAKE) run
 	@echo "Pipeline completado."
 
-.PHONY: test
+full_pipeline: pipeline
+
+.PHONY: clean dataset vectorizer init_vectorizer run pipeline full_pipeline
