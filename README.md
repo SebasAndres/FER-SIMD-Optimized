@@ -95,10 +95,17 @@ Deje implementados dos modelos de clasificación:
 Por estas consideraciones, al ejecutar la aplicación por defecto se carga el `IVFClassifier`. Se puede cambiar el modelo dentro de `constants.h`.
 
 ### Experimentación
-Realicé unos experimentos para la selección de hiperparámetros en base al (están disponibles en `/experiments`). Obtuve los siguientes resultados:
+Realicé unos experimentos para la selección de hiperparámetros en base al (están disponibles en `experiments/model_selection`). Obtuve los siguientes resultados:
 
-![alt text](experiments/hiperparametros_cpp.png)
-![alt text](experiments/distancias.png)
+![alt text](experiments/model_selection/hiperparametros_cpp.png)
+![alt text](experiments/model_selection/distancias.png)
+
+### Benchmark SIMD vs C
+También comparé los kernels en Assembly contra las mismas funciones en C, compiladas con distintos niveles de optimización. En un i7-6500U, contra el C con `-Og` (el nivel con el que se compila la app), el Assembly es 2.2× más rápido en la búsqueda de vecinos, 4.3× en la proyección PCA y 3.5× en la distancia euclídea. En cambio, el mismo C con `-O3 -march=native -ffast-math` le gana al Assembly por 2.2–2.6×.
+
+![speedups](experiments/simd_benchmark/results/kernels_speedup.png)
+
+La metodología, los resultados completos y el análisis están en [`experiments/simd_benchmark`](experiments/simd_benchmark/README.md). El índice de todos los experimentos está en [`experiments/README.md`](experiments/README.md).
 
 
 ## Setup y ejecución
@@ -169,7 +176,7 @@ Los binarios se compilan con símbolos de debug, así que se pueden inspeccionar
 
 ### Experimentos en Python (opcional)
 
-El notebook de hiperparámetros (`experiments/`) y la CNN de comparación (`src/dl`) no son necesarios para la app. Requieren [uv](https://docs.astral.sh/uv/) y el dataset ya descargado. Desde la raíz del repositorio:
+El notebook de hiperparámetros (`experiments/model_selection`) y la CNN de comparación (`src/dl`) no son necesarios para la app. Requieren [uv](https://docs.astral.sh/uv/) y el dataset ya descargado. Desde la raíz del repositorio:
 ```bash
 uv sync                          # Instala PyTorch y TensorFlow: varios GB
 uv run python -m src.dl.main     # Entrena y evalúa la CNN
