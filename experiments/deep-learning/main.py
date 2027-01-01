@@ -4,9 +4,9 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
-from experiments.dl.constants import BATCH_SIZE, EPOCHS, LR, DEVICE
-from experiments.dl.dataset import FERDataset
-from experiments.dl.nn import SimpleCNN
+from experiments.deep-learning.constants import BATCH_SIZE, EPOCHS, LR, DEVICE
+from experiments.deep-learning.dataset import FERDataset
+from experiments.deep-learning.nn import SimpleCNN
 
 
 def get_dataloaders(batch_size: int = BATCH_SIZE) -> tuple[DataLoader, DataLoader, DataLoader]:
