@@ -6,7 +6,7 @@ from torch.utils.data import Dataset
 from torchvision.io import read_image, ImageReadMode
 from sklearn.model_selection import train_test_split
 
-from src.dl.constants import EMOTIONS, LABEL_MAP, DATA_DIR
+from experiments.dl.constants import EMOTIONS, LABEL_MAP, DATA_DIR
 
 
 class FERDataset(Dataset):

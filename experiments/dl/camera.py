@@ -3,8 +3,8 @@ import torch
 import numpy as np
 from pathlib import Path
 
-from src.dl.constants import EMOTIONS, DEVICE
-from src.dl.nn import SimpleCNN
+from experiments.dl.constants import EMOTIONS, DEVICE
+from experiments.dl.nn import SimpleCNN
 
 CASCADE_PATH = str(Path(__file__).resolve().parent.parent / "face_detection" / "haarcascade_frontalface_default.xml")
 MODEL_PATH = "best_model.pt"

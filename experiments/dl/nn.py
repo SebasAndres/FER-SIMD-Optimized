@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from src.dl.constants import NUM_CLASSES
+from experiments.dl.constants import NUM_CLASSES
 
 
 class SimpleCNN(nn.Module):
