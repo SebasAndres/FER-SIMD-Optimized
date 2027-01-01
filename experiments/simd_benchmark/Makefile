@@ -1,11 +1,10 @@
-# Benchmark de kernels SIMD vs C. Ver README.md.
+# Benchmark de kernels SIMD vs C. 
 #
 #   make test     correctitud de todas las implementaciones
 #   make run      benchmark -> results/kernels.csv, results/bandwidth.csv y gráfico
 #   make repeat   REPEAT corridas completas -> results/kernels_repeat.csv
 #   make disasm   asm que genera gcc por variante -> results/disasm/
 #
-# Requiere nasm (está en la imagen Docker del proyecto, ver README.md).
 
 CXX      ?= g++
 AS       := nasm
@@ -18,7 +17,8 @@ CORE     ?= 1
 RUNS     ?= 21
 REPEAT   ?= 5
 export MPLCONFIGDIR ?= /tmp/mplconfig
-PYTHON   ?= $(shell test -x ../../.venv/bin/python && echo ../../.venv/bin/python || echo python3)
+# --no-project: no instala las dependencias del pyproject.toml de la raíz (torch, tensorflow, ...)
+PYTHON  := uv run --no-project
 
 B := build
 R := results
@@ -72,7 +72,7 @@ run: $(B)/harness | $(R)
 	$(MAKE) plot
 
 plot:
-	$(PYTHON) plot_results.py $(R)/kernels.csv $(R)/kernels_speedup.png
+	$(PYTHON) --with matplotlib python plot_results.py $(R)/kernels.csv $(R)/kernels_speedup.png
 
 # Variabilidad entre corridas: REPEAT procesos independientes
 repeat: $(B)/harness | $(R)/repeat
@@ -80,7 +80,7 @@ repeat: $(B)/harness | $(R)/repeat
 	  taskset -c $(CORE) ./$(B)/harness --runs $(RUNS) --csv $(R)/repeat/run_$$i.csv > /dev/null || exit 1; \
 	  echo "corrida $$i/$(REPEAT) ok"; \
 	done
-	$(PYTHON) summarize_repeat.py $(R)/kernels_repeat.csv $(R)/repeat/run_*.csv
+	$(PYTHON) python summarize_repeat.py $(R)/kernels_repeat.csv $(R)/repeat/run_*.csv
 
 # Código que genera gcc para cada variante (sintaxis Intel)
 disasm: | $(R)/disasm
@@ -91,3 +91,4 @@ disasm: | $(R)/disasm
 
 clean:
 	rm -rf $(B)
+	rm -rf $(R)
