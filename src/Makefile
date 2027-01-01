@@ -31,7 +31,6 @@ app: app.cpp $(COMMON_SRCS) $(COMMON_OBJS)
 run: app
 	LD_LIBRARY_PATH=/lib/x86_64-linux-gnu:$(LD_LIBRARY_PATH) ./app
 
-# Descarga el dataset solo si no está
 dataset:
 	bash ../scripts/download_dataset.sh
 

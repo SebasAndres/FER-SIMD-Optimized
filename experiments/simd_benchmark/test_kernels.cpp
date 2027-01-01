@@ -1,12 +1,3 @@
-// Correctitud de cada kernel e implementación contra una referencia en double.
-//
-// Tolerancia: para una suma recursiva de n términos en float el error está
-// acotado por gamma_n * sum|t_i| con gamma_n ~= n * eps (Higham, cap. 4).
-// Usamos (n + 2) * FLT_EPSILON * sum|t_i|, que cubre también reordenamientos
-// (acumuladores múltiples, -ffast-math) y FMA.
-//
-// El asm original (src/linalg_asm.asm) solo se prueba con largos múltiplo
-// de 4 y > 0: con otros largos es incorrecto (ver experiments/simd_benchmark/README.md).
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
